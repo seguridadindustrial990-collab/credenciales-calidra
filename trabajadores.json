@@ -100,11 +100,10 @@
   "estandares_seguridad": [],
 
   "montacargas": {
-    "autorizado": false,
-    "estatus": "NO AUTORIZADO",
-    "vigencia": ""
-  },
-
-  "equipo_movil": []
-    }
-]
+  "autorizado": true,
+  "curso2": "NOM-006-STPS-2014, Manejo y almacenamiento de materiales",
+  "lentes": "Sin dato",
+  "fecha": "25/02/2026",
+  "vigencia": "25/02/2027",
+  "estatus": "VIGENTE"
+},
