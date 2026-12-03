@@ -87,15 +87,15 @@
   "qr_id": "MO-00002",
 
   "trabajador": {
-    "nomina": "C04842",
-    "nombre": "TRABAJADOR PRUEBA",
-    "puesto": "Operador General",
-    "departamento": "Operaciones",
-    "supervisor": "SUPERVISOR PRUEBA",
-    "foto": "MO-00001.png",
-    "estatus_general": "VIGENTE",
-    "vigencia_general": "2027-08-03"
-  },
+  "nomina": "C03529",
+  "nombre": "ALAMEDA OSORIO JAVIER",
+  "puesto": "Operador de Hidratación",
+  "departamento": "Hidratación",
+  "supervisor": "TOXQUI, BRAULIO",
+  "foto": "MO-00002.png",
+  "estatus_general": "VIGENTE",
+  "vigencia_general": "29/05/2027"
+}
 
   "estandares_seguridad": [],
 
