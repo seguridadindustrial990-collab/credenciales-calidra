@@ -1,0 +1,84 @@
+[
+  {
+    "id": "MO-00001",
+    "qr_id": "MO-00001",
+
+    "trabajador": {
+      "nomina": "C04841",
+      "nombre": "DIAZ LOPEZ LUIS ALFREDO",
+      "puesto": "Operador de Montacargas",
+      "departamento": "Almacén",
+      "supervisor": "MARCIAL, MAURICIO",
+      "foto": "fotos/MO-00001.jpg",
+      "estatus_general": "VIGENTE",
+      "vigencia_general": "2027-08-03"
+    },
+
+    "estandares_seguridad": [
+      {
+        "nombre": "Trabajos en Alturas",
+        "estatus": "VIGENTE",
+        "vigencia": "2027-05-25"
+      },
+      {
+        "nombre": "LOTO",
+        "estatus": "VIGENTE",
+        "vigencia": "2027-05-22"
+      },
+      {
+        "nombre": "Izaje y Maniobras",
+        "estatus": "VIGENTE",
+        "vigencia": "2027-05-26"
+      },
+      {
+        "nombre": "Espacios Confinados",
+        "estatus": "VIGENTE",
+        "vigencia": "2027-05-27"
+      },
+      {
+        "nombre": "Trabajos Eléctricos",
+        "estatus": "NO APLICA",
+        "vigencia": null
+      },
+      {
+        "nombre": "Trabajos en Caliente",
+        "estatus": "NO APLICA",
+        "vigencia": null
+      }
+    ],
+
+    "montacargas": {
+      "autorizado": true,
+      "estatus": "VIGENTE",
+      "vigencia": "2027-05-11"
+    },
+
+    "equipo_movil": [
+      {
+        "equipo": "Camion Minero",
+        "estatus": "VIGENTE",
+        "vigencia": "2026-10-16"
+      },
+      {
+        "equipo": "Excavadora",
+        "estatus": "VIGENTE",
+        "vigencia": "2026-06-20"
+      },
+      {
+        "equipo": "Perforadora",
+        "estatus": "VIGENTE",
+        "vigencia": "2026-08-22"
+      },
+      {
+        "equipo": "Tractor (Bulldozer)",
+        "estatus": "VIGENTE",
+        "vigencia": "2026-04-24"
+      },
+      {
+        "equipo": "Cargador Frontal",
+        "estatus": "VIGENTE",
+        "vigencia": "2026-02-21"
+      }
+    ]
+  }
+]
