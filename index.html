@@ -174,7 +174,7 @@ async function cargarTrabajador(){
     const trabajador = datos[0];
 
     document.getElementById('foto').src =
-        trabajador.trabajador.foto;
+    './' + trabajador.trabajador.foto;
 
     document.getElementById('nombre').innerText =
         trabajador.trabajador.nombre;
