@@ -8,134 +8,253 @@
 
 <style>
 
+*{
+    box-sizing:border-box;
+}
+
 body{
-    margin:0;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family:Arial,sans-serif;
     background:#f5f5f5;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
+    margin:0;
+    padding:20px;
 }
 
 .credencial{
-    width:350px;
+    max-width:800px;
+    margin:auto;
     background:white;
     border-radius:20px;
     overflow:hidden;
     box-shadow:0 4px 20px rgba(0,0,0,.2);
 }
 
-.encabezado{
-    background:#0F7B0F;
+.header{
+    background:#0B3041;
     color:white;
     text-align:center;
-    padding:15px;
+    padding:20px;
 }
 
 .foto{
     text-align:center;
-    margin-top:20px;
-}
-
-.foto img{
-    width:130px;
-    height:130px;
-    border-radius:50%;
-    object-fit:cover;
-    border:4px solid #0F7B0F;
-}
-
-.datos{
     padding:20px;
 }
 
+.foto img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid #0B3041;
+}
+
 .nombre{
-    font-size:20px;
-    font-weight:bold;
     text-align:center;
-    margin-top:10px;
-}
-
-.puesto{
-    text-align:center;
-    color:#666;
-    margin-bottom:20px;
-}
-
-.campo{
-    margin-bottom:10px;
-}
-
-.label{
+    font-size:24px;
     font-weight:bold;
-    color:#0F7B0F;
+}
+
+.info{
+    padding:20px;
+}
+
+.info p{
+    margin:8px 0;
+}
+
+.seccion{
+    margin:20px;
+    padding:15px;
+    border-radius:12px;
+    background:#f7f7f7;
+}
+
+.seccion h3{
+    color:#0B3041;
+    margin-top:0;
+}
+
+.item{
+    padding:8px;
+    border-bottom:1px solid #ddd;
 }
 
 .estatus{
-    margin-top:20px;
-    padding:12px;
-    border-radius:10px;
-    background:#28a745;
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
     color:white;
-    text-align:center;
     font-weight:bold;
 }
 
-</style>
+.vigente{
+    background:#28a745;
+}
 
+.vencido{
+    background:#dc3545;
+}
+
+.porvencer{
+    background:#ffc107;
+    color:black;
+}
+
+</style>
 </head>
 
 <body>
 
 <div class="credencial">
 
-    <div class="encabezado">
-        <h2>CALIDRA</h2>
+    <div class="header">
+        <h1>CALIDRA</h1>
         <p>Credencial Digital</p>
     </div>
 
     <div class="foto">
-        <img src="https://via.placeholder.com/150" alt="">
+        <img id="foto" src="">
     </div>
 
-    <div class="datos">
+    <div class="nombre" id="nombre"></div>
 
-        <div class="nombre">
-            JUAN PÉREZ GARCÍA
-        </div>
+    <div class="info">
 
-        <div class="puesto">
-            Operador de Montacargas
-        </div>
+        <p><b>ID:</b> <span id="id"></span></p>
 
-        <div class="campo">
-            <span class="label">ID:</span>
-            MO-00001
-        </div>
+        <p><b>Nómina:</b> <span id="nomina"></span></p>
 
-        <div class="campo">
-            <span class="label">Departamento:</span>
-            Operaciones
-        </div>
+        <p><b>Puesto:</b> <span id="puesto"></span></p>
 
-        <div class="campo">
-            <span class="label">Supervisor:</span>
-            Mauricio
-        </div>
+        <p><b>Departamento:</b> <span id="departamento"></span></p>
 
-        <div class="campo">
-            <span class="label">Vigencia:</span>
-            31/12/2026
-        </div>
+        <p><b>Supervisor:</b> <span id="supervisor"></span></p>
 
-        <div class="estatus">
-            VIGENTE
-        </div>
+        <p>
+            <b>Estatus:</b>
+            <span id="estatusGeneral"></span>
+        </p>
+
+    </div>
+
+    <div class="seccion">
+
+        <h3>Estándares de Seguridad</h3>
+
+        <div id="estandares"></div>
+
+    </div>
+
+    <div class="seccion">
+
+        <h3>Montacargas</h3>
+
+        <div id="montacargas"></div>
+
+    </div>
+
+    <div class="seccion">
+
+        <h3>Equipo Móvil</h3>
+
+        <div id="equipos"></div>
 
     </div>
 
 </div>
+
+<script>
+
+async function cargarTrabajador(){
+
+    const respuesta = await fetch('trabajadores.json');
+
+    const datos = await respuesta.json();
+
+    const trabajador = datos[0];
+
+    document.getElementById('foto').src =
+        trabajador.trabajador.foto;
+
+    document.getElementById('nombre').innerText =
+        trabajador.trabajador.nombre;
+
+    document.getElementById('id').innerText =
+        trabajador.id;
+
+    document.getElementById('nomina').innerText =
+        trabajador.trabajador.nomina;
+
+    document.getElementById('puesto').innerText =
+        trabajador.trabajador.puesto;
+
+    document.getElementById('departamento').innerText =
+        trabajador.trabajador.departamento;
+
+    document.getElementById('supervisor').innerText =
+        trabajador.trabajador.supervisor;
+
+    document.getElementById('estatusGeneral').innerHTML =
+        '<span class="estatus vigente">' +
+        trabajador.trabajador.estatus_general +
+        '</span>';
+
+    let htmlEstandares='';
+
+    trabajador.estandares_seguridad.forEach(e=>{
+
+        htmlEstandares +=
+        `<div class="item">
+            ✅ ${e.nombre}
+        </div>`;
+
+    });
+
+    document.getElementById('estandares').innerHTML =
+    htmlEstandares;
+
+    document.getElementById('montacargas').innerHTML =
+    `
+    <div class="item">
+
+    ✅ Autorizado
+
+    <br><br>
+
+    Vigencia:
+    ${trabajador.montacargas.vigencia}
+
+    </div>
+    `;
+
+    let htmlEquipos='';
+
+    trabajador.equipo_movil.forEach(eq=>{
+
+        htmlEquipos +=
+        `
+        <div class="item">
+
+            ✅ ${eq.equipo}
+
+            <br>
+
+            Vigencia:
+            ${eq.vigencia}
+
+        </div>
+        `;
+
+    });
+
+    document.getElementById('equipos').innerHTML =
+    htmlEquipos;
+
+}
+
+cargarTrabajador();
+
+</script>
 
 </body>
 </html>
