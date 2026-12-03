@@ -219,18 +219,33 @@ const trabajador = datos.find(
     htmlEstandares;
 
     document.getElementById('montacargas').innerHTML =
-    `
-    <div class="item">
+`
+<div class="item">
 
-    ✅ Autorizado
+✅ ${trabajador.montacargas.estatus}
 
-    <br><br>
+<br><br>
 
-    Vigencia:
-    ${trabajador.montacargas.vigencia}
+<b>Curso:</b><br>
+${trabajador.montacargas.curso2}
 
-    </div>
-    `;
+<br><br>
+
+<b>Lentes:</b><br>
+${trabajador.montacargas.lentes}
+
+<br><br>
+
+<b>Fecha:</b><br>
+${trabajador.montacargas.fecha}
+
+<br><br>
+
+<b>Vigencia:</b><br>
+${trabajador.montacargas.vigencia}
+
+</div>
+`;
 
     let htmlEquipos='';
 
