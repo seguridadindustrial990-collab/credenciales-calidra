@@ -251,19 +251,29 @@ ${trabajador.montacargas.vigencia}
 
     trabajador.equipo_movil.forEach(eq=>{
 
-        htmlEquipos +=
-        `
-        <div class="item">
+       htmlEquipos +=
+`
+<div class="item">
 
-            ✅ ${eq.equipo}
+🚜 <b>${EQ.Equipo}</b>
 
-            <br>
+<br><br>
 
-            Vigencia:
-            ${eq.vigencia}
+<b>Fecha:</b><br>
+${EQ.Fecha}
 
-        </div>
-        `;
+<br><br>
+
+<b>Vigencia:</b><br>
+${EQ.Vigencia}
+
+<br><br>
+
+<b>Estatus:</b><br>
+${EQ.Estatus}
+
+</div>
+`; 
 
     });
 
