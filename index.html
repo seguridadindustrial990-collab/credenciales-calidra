@@ -171,7 +171,12 @@ async function cargarTrabajador(){
 
     const datos = await respuesta.json();
 
-    const trabajador = datos[0];
+    const params = new URLSearchParams(window.location.search);
+const idBuscado = params.get('id') || 'MO-00001';
+
+const trabajador = datos.find(
+    t => t.id === idBuscado
+);
 
     document.getElementById('foto').src =
     './' + trabajador.trabajador.foto;
