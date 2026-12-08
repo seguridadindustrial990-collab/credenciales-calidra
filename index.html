@@ -249,6 +249,9 @@ estandaresTrabajador.forEach(e=>{
     `;
 
 });
+if(htmlEstandares==''){
+    document.getElementById('estandares').parentElement.style.display='none';
+}
 
 document.getElementById('estandares').innerHTML =
 htmlEstandares;
@@ -287,7 +290,9 @@ montacargasTrabajador.forEach(m=>{
     `;
 
 });
-
+if(htmlMontacargas==''){
+    document.getElementById('montacargas').parentElement.style.display='none';
+}
 document.getElementById('montacargas').innerHTML =
 htmlMontacargas;
     let htmlEquipos='';
@@ -320,7 +325,9 @@ equiposTrabajador.forEach(EQ=>{
     `;
 
 });
-
+if(htmlEquipos==''){
+    document.getElementById('equipos').parentElement.style.display='none';
+}
 document.getElementById('equipos').innerHTML =
 htmlEquipos;
 
