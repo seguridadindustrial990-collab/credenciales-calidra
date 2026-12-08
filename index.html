@@ -167,16 +167,37 @@ body{
 
 async function cargarTrabajador(){
 
-    const respuesta = await fetch('trabajadores.json');
+   const respuesta = await fetch('trabajadores.json');
+const respuestaEstandares = await fetch('estandares.json');
+const respuestaMontacargas = await fetch('montacargas.json');
+const respuestaEquipo = await fetch('equipomovil.json');
 
-    const datos = await respuesta.json();
-
+const datos = await respuesta.json();
+const datosEstandares = await respuestaEstandares.json();
+const datosMontacargas = await respuestaMontacargas.json();
+const datosEquipo = await respuestaEquipo.json();
     const params = new URLSearchParams(window.location.search);
 const idBuscado = params.get('id') || 'MO-00001';
 
 const trabajador = datos.find(
     t => t.id === idBuscado
 );
+const nombreTrabajador = trabajador.trabajador.nombre;
+
+const estandaresTrabajador =
+    datosEstandares.filter(
+        e => e.nombre_completo === nombreTrabajador
+    );
+
+const montacargasTrabajador =
+    datosMontacargas.filter(
+        m => m.nombre_completo === nombreTrabajador
+    );
+
+const equiposTrabajador =
+    datosEquipo.filter(
+        e => e.nombre_completo === nombreTrabajador
+    );
 
     document.getElementById('foto').src =
     './' + trabajador.trabajador.foto;
