@@ -253,35 +253,43 @@ estandaresTrabajador.forEach(e=>{
 document.getElementById('estandares').innerHTML =
 htmlEstandares;
 
-    document.getElementById('montacargas').innerHTML =
-`
-<div class="item">
+    let htmlMontacargas='';
 
-✅ ${trabajador.montacargas.estatus}
+montacargasTrabajador.forEach(m=>{
 
-<br><br>
+    htmlMontacargas +=
+    `
+    <div class="item">
 
-<b>Curso:</b><br>
-${trabajador.montacargas.curso2}
+    ✅ <b>${m.curso2}</b>
 
-<br><br>
+    <br><br>
 
-<b>Lentes:</b><br>
-${trabajador.montacargas.lentes}
+    <b>Lentes:</b><br>
+    ${m.lentes}
 
-<br><br>
+    <br><br>
 
-<b>Fecha:</b><br>
-${trabajador.montacargas.fecha}
+    <b>Fecha:</b><br>
+    ${m.fecha}
 
-<br><br>
+    <br><br>
 
-<b>Vigencia:</b><br>
-${trabajador.montacargas.vigencia}
+    <b>Vigencia:</b><br>
+    ${m.vigencia}
 
-</div>
-`;
+    <br><br>
 
+    <b>Estatus:</b><br>
+    ${m.estatus}
+
+    </div>
+    `;
+
+});
+
+document.getElementById('montacargas').innerHTML =
+htmlMontacargas;
     let htmlEquipos='';
 
     trabajador.equipo_movil.forEach(eq=>{
