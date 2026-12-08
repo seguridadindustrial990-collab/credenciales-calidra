@@ -292,36 +292,38 @@ document.getElementById('montacargas').innerHTML =
 htmlMontacargas;
     let htmlEquipos='';
 
-    trabajador.equipo_movil.forEach(eq=>{
+equiposTrabajador.forEach(EQ=>{
 
-       htmlEquipos +=
-`
-<div class="item">
+    htmlEquipos +=
 
-🚜 <b>${EQ.Equipo}</b>
+    `
+    <div class="item">
 
-<br><br>
+        🚜 <b>${EQ.equipo}</b>
 
-<b>Fecha:</b><br>
-${EQ.Fecha}
+        <br><br>
 
-<br><br>
+        <b>Fecha Finalización:</b><br>
+        ${EQ.fecha_finalizacion}
 
-<b>Vigencia:</b><br>
-${EQ.Vigencia}
+        <br><br>
 
-<br><br>
+        <b>Vigencia:</b><br>
+        ${EQ.vigencia}
 
-<b>Estatus:</b><br>
-${EQ.Estatus}
+        <br><br>
 
-</div>
-`; 
+        <b>Estatus:</b><br>
+        ${EQ.estatus}
 
-    });
+    </div>
+    `;
 
-    document.getElementById('equipos').innerHTML =
-    htmlEquipos;
+});
+
+document.getElementById('equipos').innerHTML =
+htmlEquipos;
+
 
 }
 
