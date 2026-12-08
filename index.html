@@ -225,19 +225,33 @@ const equiposTrabajador =
         trabajador.trabajador.estatus_general +
         '</span>';
 
-    let htmlEstandares='';
+  let htmlEstandares='';
 
-    trabajador.estandares_seguridad.forEach(e=>{
+estandaresTrabajador.forEach(e=>{
 
-        htmlEstandares +=
-        `<div class="item">
-            ✅ ${e.nombre}
-        </div>`;
+    htmlEstandares +=
+    `
+    <div class="item">
 
-    });
+        ✅ <b>${e.estandar}</b>
 
-    document.getElementById('estandares').innerHTML =
-    htmlEstandares;
+        <br><br>
+
+        <b>Vigencia:</b><br>
+        ${e.vigencia}
+
+        <br><br>
+
+        <b>Estatus:</b><br>
+        ${e.estatus}
+
+    </div>
+    `;
+
+});
+
+document.getElementById('estandares').innerHTML =
+htmlEstandares;
 
     document.getElementById('montacargas').innerHTML =
 `
