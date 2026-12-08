@@ -1,10 +1,10 @@
 [
   {
-    "id_unico": "EM-00001",
-    "nombre_completo": "ALAMEDA OSORIO JAVIER",
-    "equipo": "Camion Minero",
-    "fecha_finalizacion": "2025-10-16",
-    "vigencia": "2026-10-16",
-    "estatus": "VIGENTE"
+    "id_unico": "EM-0001",
+    "nombre_completo": "DE LOS SANTOS SÁNCHEZ ÁLVARO",
+    "equipo": "CAMION MINERO",
+    "fecha_finalizacion": "AQUÍ TU FECHA REAL",
+    "vigencia": "AQUÍ TU VIGENCIA REAL",
+    "estatus": "AQUÍ TU ESTATUS REAL"
   }
 ]
