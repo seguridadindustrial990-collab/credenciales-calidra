@@ -2,7 +2,6 @@
   {
     "id": "MO-00001",
     "qr_id": "MO-00001",
-
     "trabajador": {
       "nomina": "C04841",
       "nombre": "DIAZ LOPEZ LUIS ALFREDO",
@@ -13,7 +12,6 @@
       "estatus_general": "VIGENTE",
       "vigencia_general": "2027-08-03"
     },
-
     "estandares_seguridad": [
       {
         "nombre": "Trabajos en Alturas",
@@ -46,13 +44,11 @@
         "vigencia": null
       }
     ],
-
     "montacargas": {
       "autorizado": true,
       "estatus": "VIGENTE",
       "vigencia": "2027-05-11"
     },
-
     "equipo_movil": [
       {
         "equipo": "Camion Minero",
@@ -81,51 +77,45 @@
       }
     ]
   },
-
-{
-  "id": "MO-00002",
-  "qr_id": "MO-00002",
-
-  "trabajador": {
-  "nomina": "C03529",
-  "nombre": "ALAMEDA OSORIO JAVIER",
-  "puesto": "Operador de Hidratación",
-  "departamento": "Hidratación",
-  "supervisor": "TOXQUI, BRAULIO",
-  "foto": "MO-00002.png",
-  "estatus_general": "VIGENTE",
-  "vigencia_general": "29/05/2027"
-},
-
-  "estandares_seguridad": [],
-
-  "montacargas": {
-  "autorizado": true,
-  "curso2": "NOM-006-STPS-2014, Manejo y almacenamiento de materiales",
-  "lentes": "Sin dato",
-  "fecha": "25/02/2026",
-  "vigencia": "25/02/2027",
-  "estatus": "VIGENTE"
-},
-
-"equipo_movil": []
-},
-{
-  "id": "MO-00003",
-  "qr_id": "MO-00003",
-  "trabajador": {
-    "nomina": "C04390",
-    "nombre": "MARTINEZ MARTINEZ ABISAI NEFTALI",
-    "puesto": "Operador de Mezclas Listas (A)",
-    "departamento": "Mezclas Listas",
-    "supervisor": "FLORES, SAID",
-    "foto": "MO-00003.png",
-    "estatus_general": "VIGENTE",
-    "vigencia_general": "25/02/2027"
+  {
+    "id": "MO-00002",
+    "qr_id": "MO-00002",
+    "trabajador": {
+      "nomina": "C03529",
+      "nombre": "ALAMEDA OSORIO JAVIER",
+      "puesto": "Operador de Hidratación",
+      "departamento": "Hidratación",
+      "supervisor": "TOXQUI, BRAULIO",
+      "foto": "MO-00002.png",
+      "estatus_general": "VIGENTE",
+      "vigencia_general": "29/05/2027"
+    },
+    "estandares_seguridad": [],
+    "montacargas": {
+      "autorizado": true,
+      "curso2": "NOM-006-STPS-2014, Manejo y almacenamiento de materiales",
+      "lentes": "Sin dato",
+      "fecha": "25/02/2026",
+      "vigencia": "25/02/2027",
+      "estatus": "VIGENTE"
+    },
+    "equipo_movil": []
   },
-  "estandares_seguridad": [],
-  "montacargas": {},
-  "equipo_movil": []
-}
+  {
+    "id": "MO-00003",
+    "qr_id": "MO-00003",
+    "trabajador": {
+      "nomina": "C04390",
+      "nombre": "MARTINEZ MARTINEZ ABISAI NEFTALI",
+      "puesto": "Operador de Mezclas Listas (A)",
+      "departamento": "Mezclas Listas",
+      "supervisor": "FLORES, SAID",
+      "foto": "MO-00003.png",
+      "estatus_general": "VIGENTE",
+      "vigencia_general": "25/02/2027"
+    },
+    "estandares_seguridad": [],
+    "montacargas": {},
+    "equipo_movil": []
+  }
 ]
-
