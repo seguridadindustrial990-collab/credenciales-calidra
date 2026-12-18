@@ -109,8 +109,7 @@
 },
 
 "equipo_movil": []
-}
-],
+},
 {
   "id": "MO-00003",
   "qr_id": "MO-00003",
@@ -123,6 +122,10 @@
     "foto": "MO-00003.png",
     "estatus_general": "VIGENTE",
     "vigencia_general": "25/02/2027"
-  }
+  },
+  "estandares_seguridad": [],
+  "montacargas": {},
+  "equipo_movil": []
 }
+]
 
