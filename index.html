@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Credencial Digital CALIDRA</title>
 
 <style>
@@ -12,190 +11,498 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f5f5f5;
     margin: 0;
-    padding: 20px;
+    padding: 25px 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #10243c;
+    color: #102638;
 }
 
 .credencial {
-    max-width: 800px;
+    max-width: 650px;
     margin: auto;
-    background: white;
-    border-radius: 20px;
+    background: linear-gradient(145deg, #fff, #e8eff3);
+    border: 4px solid white;
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,.2);
+    box-shadow: 0 12px 35px rgba(0,0,0,.3);
 }
 
-.header {
-    background: #0B3041;
+/* ENCABEZADO */
+
+.encabezado {
+    background: white;
+    text-align: center;
+    padding: 30px 10px 22px;
+    position: relative;
+}
+
+.encabezado::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        135deg,
+        transparent 0,
+        transparent 35px,
+        rgba(15,48,70,.04) 36px,
+        transparent 38px
+    );
+    pointer-events: none;
+}
+
+.logo {
+    margin: 0;
+    color: #050505;
+    font-size: 46px;
+    font-weight: 900;
+    letter-spacing: -2px;
+    position: relative;
+    z-index: 1;
+}
+
+.logo span {
+    color: #d51f2d;
+    font-size: 35px;
+}
+
+.lema {
+    position: relative;
+    z-index: 1;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-top: 3px;
+}
+
+/* BANDA AZUL */
+
+.banda {
+    background: linear-gradient(
+        125deg,
+        #0c293e,
+        #20577a,
+        #102b43
+    );
     color: white;
     text-align: center;
-    padding: 20px;
+    padding: 20px 10px 27px;
+    border-top: 5px solid #a9bdc9;
+    border-bottom: 5px solid #a9bdc9;
 }
 
-.foto {
-    text-align: center;
-    padding: 20px;
-}
-
-.foto img {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 5px solid #0B3041;
-}
-
-.nombre {
-    text-align: center;
-    font-size: 24px;
+.banda p {
+    margin: 0;
+    font-size: 18px;
     font-weight: bold;
 }
 
-.info {
-    padding: 20px;
+.banda h1 {
+    margin: 6px 0;
+    font-size: clamp(26px, 6vw, 39px);
+    font-weight: 900;
+    letter-spacing: 1px;
 }
 
-.info p {
-    margin: 8px 0;
+.etiqueta {
+    background: linear-gradient(#e9f0f4, #bdccd5);
+    border: 2px solid white;
+    border-radius: 30px;
+    padding: 10px 22px;
+    width: fit-content;
+    max-width: 90%;
+    margin: -20px auto 25px;
+    position: relative;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 10px #0002;
 }
 
-.seccion {
-    margin: 20px;
-    padding: 15px;
-    border-radius: 12px;
-    background: #f7f7f7;
+/* CUERPO */
+
+.contenido {
+    padding: 10px 18px 22px;
 }
 
-.seccion h3 {
-    color: #0B3041;
-    margin-top: 0;
+.perfil {
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+.fotografia {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: #dbe5eb;
+    border: 4px solid white;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px #0003;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fotografia img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.sin-foto {
+    color: #667b89;
+    text-align: center;
+    font-size: 13px;
+    padding: 10px;
+}
+
+.datos {
+    min-width: 0;
+}
+
+.campo {
+    margin-bottom: 15px;
+}
+
+.campo label {
+    display: block;
+    font-size: 13px;
+    color: #53636d;
+    margin-bottom: 4px;
+}
+
+.campo strong {
+    display: block;
+    font-size: 16px;
+    color: #102638;
+    overflow-wrap: anywhere;
+}
+
+.campo.nombre strong {
+    font-size: 22px;
+    font-weight: 900;
+}
+
+/* TARJETAS */
+
+.panel {
+    background: rgba(255,255,255,.9);
+    border: 2px solid white;
+    border-radius: 17px;
+    padding: 17px;
+    margin-top: 18px;
+    box-shadow: 0 4px 12px #0002;
+}
+
+.panel h3 {
+    margin: 0 0 12px;
+    color: #102f45;
+    font-size: 17px;
+    border-bottom: 2px solid #dce6ec;
+    padding-bottom: 10px;
 }
 
 .item {
-    padding: 8px;
-    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+    border-bottom: 1px solid #dce6ec;
     line-height: 1.7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
 }
 
 .item:last-child {
     border-bottom: none;
 }
 
-.estatus {
-    display: inline-block;
-    padding: 6px 12px;
-    border-radius: 20px;
-    color: white;
+.item-titulo {
     font-weight: bold;
+    font-size: 15px;
+    color: #102b40;
+}
+
+.detalle {
+    margin-top: 7px;
+    color: #405767;
+}
+
+/* ESTATUS */
+
+.estado {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 5px;
 }
 
 .vigente {
-    background: #28a745;
+    background: #d6f4df;
+    color: #147637;
 }
 
 .vencido {
-    background: #dc3545;
+    background: #ffe0e0;
+    color: #b51f2a;
 }
 
 .porvencer {
-    background: #ffc107;
-    color: black;
+    background: #fff0c2;
+    color: #806000;
 }
 
 .neutro {
-    background: #607d8b;
+    background: #e4ebef;
+    color: #455a68;
+}
+
+/* FECHAS */
+
+.fechas {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.fecha-box {
+    flex: 1;
+    background: #edf3f6;
+    border: 2px solid white;
+    border-radius: 15px;
+    padding: 15px 10px;
+    text-align: center;
+    box-shadow: 0 3px 9px #0002;
+}
+
+.fecha-box span {
+    display: block;
+    font-size: 12px;
+    color: #526775;
+}
+
+.fecha-box strong {
+    display: block;
+    font-size: 16px;
+    margin-top: 8px;
+}
+
+/* FRANJA INFERIOR */
+
+.pie {
+    background: linear-gradient(110deg, #14572d, #239343);
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.pie::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: -10px;
+    width: 17px;
+    height: 130%;
+    background: #d51f2d;
+    transform: skew(-30deg);
+}
+
+.pie h2 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 900;
+}
+
+.pie p {
+    margin: 6px 0 0;
+    font-size: 12px;
+}
+
+.pie.alerta {
+    background: linear-gradient(110deg, #8c2929, #c84b4b);
+}
+
+.pie.pendiente {
+    background: linear-gradient(110deg, #435c6d, #6c8798);
 }
 
 .mensaje {
+    padding: 25px;
     text-align: center;
-    padding: 20px;
-    color: #b71c1c;
+    color: #b51f2a;
     font-weight: bold;
 }
 
 .oculto {
-    display: none;
+    display: none !important;
+}
+
+/* CELULARES */
+
+@media(max-width:480px) {
+    body {
+        padding: 10px 5px;
+    }
+
+    .contenido {
+        padding: 10px;
+    }
+
+    .perfil {
+        gap: 12px;
+    }
+
+    .campo.nombre strong {
+        font-size: 17px;
+    }
+
+    .campo strong {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 37px;
+    }
+
+    .banda h1 {
+        font-size: 27px;
+    }
+
+    .fecha-box strong {
+        font-size: 13px;
+    }
+
+    .pie h2 {
+        font-size: 25px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="credencial">
+<main class="credencial">
 
-    <div class="header">
-        <h1>CALIDRA</h1>
-        <p>Credencial Digital</p>
+    <header class="encabezado">
+        <h1 class="logo">
+            <span>▲</span>CALIDRA
+        </h1>
+        <div class="lema">SIEMPRE AHÍ</div>
+    </header>
+
+    <section class="banda">
+        <p id="subtitulo">CREDENCIAL DIGITAL</p>
+        <h1 id="tipoCredencial">PERSONAL OPERATIVO</h1>
+    </section>
+
+    <div class="etiqueta" id="identificador">
+        IDENTIFICACIÓN DIGITAL
     </div>
 
-    <div id="mensaje" class="mensaje oculto"></div>
+    <div class="contenido">
 
-    <div id="contenido" class="oculto">
+        <div id="mensaje" class="mensaje oculto"></div>
 
-        <div class="foto">
-            <img id="foto" alt="Fotografía del trabajador">
+        <div id="contenidoTrabajador" class="oculto">
+
+            <div class="perfil">
+
+                <div class="fotografia">
+                    <img id="foto" alt="Fotografía del trabajador">
+                    <div id="sinFoto" class="sin-foto">
+                        FOTOGRAFÍA<br>NO DISPONIBLE
+                    </div>
+                </div>
+
+                <div class="datos">
+
+                    <div class="campo nombre">
+                        <label>NOMBRE</label>
+                        <strong id="nombre"></strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>NO. EMPLEADO</label>
+                        <strong id="nomina"></strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>PUESTO</label>
+                        <strong id="puesto"></strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>ÁREA / DEPARTAMENTO</label>
+                        <strong id="departamento"></strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>SUPERVISOR</label>
+                        <strong id="supervisor"></strong>
+                    </div>
+
+                    <div class="campo">
+                        <label>ID</label>
+                        <strong id="id"></strong>
+                    </div>
+
+                </div>
+            </div>
+
+            <section class="panel" id="panelMontacargas">
+                <h3>🚜 CAPACITACIÓN DE MONTACARGAS</h3>
+                <div id="montacargas"></div>
+            </section>
+
+            <section class="panel" id="panelEstandares">
+                <h3>🛡️ ESTÁNDARES DE SEGURIDAD</h3>
+                <div id="estandares"></div>
+            </section>
+
+            <section class="panel" id="panelEquipos">
+                <h3>⚙️ EQUIPO MÓVIL</h3>
+                <div id="equipos"></div>
+            </section>
+
+            <div class="fechas">
+
+                <div class="fecha-box">
+                    <span>VIGENCIA REGISTRADA</span>
+                    <strong id="vigenciaGeneral">Sin dato</strong>
+                </div>
+
+                <div class="fecha-box">
+                    <span>ESTATUS GENERAL</span>
+                    <strong id="estatusGeneral">Sin dato</strong>
+                </div>
+
+            </div>
+
         </div>
-
-        <div class="nombre" id="nombre"></div>
-
-        <div class="info">
-
-            <p><b>ID:</b> <span id="id"></span></p>
-
-            <p><b>Nómina:</b> <span id="nomina"></span></p>
-
-            <p><b>Puesto:</b> <span id="puesto"></span></p>
-
-            <p><b>Departamento:</b> <span id="departamento"></span></p>
-
-            <p><b>Supervisor:</b> <span id="supervisor"></span></p>
-
-            <p>
-                <b>Estatus:</b>
-                <span id="estatusGeneral"></span>
-            </p>
-
-        </div>
-
-        <div class="seccion" id="seccionEstandares">
-            <h3>Estándares de Seguridad</h3>
-            <div id="estandares"></div>
-        </div>
-
-        <div class="seccion" id="seccionMontacargas">
-            <h3>Montacargas</h3>
-            <div id="montacargas"></div>
-        </div>
-
-        <div class="seccion" id="seccionEquipos">
-            <h3>Equipo Móvil</h3>
-            <div id="equipos"></div>
-        </div>
-
     </div>
 
-</div>
+    <footer class="pie pendiente" id="pie">
+        <h2 id="estadoPrincipal">CONSULTA DIGITAL</h2>
+        <p>OPERAR CON SEGURIDAD ES CONSTRUIR EL FUTURO</p>
+    </footer>
+
+</main>
 
 <script>
 
-// NOMBRE EXACTO DEL ARCHIVO SUBIDO A GITHUB
+/* ARCHIVO JSON REAL DE TU REPOSITORIO */
+
 const ARCHIVO_JSON = 'Descargar BASE_MAESTRA_REINA_1.json';
 
-function obtener(id) {
-    return document.getElementById(id);
-}
+const obtener = id => document.getElementById(id);
 
 function texto(valor) {
-    if (
-        valor === null ||
-        valor === undefined ||
-        valor === ''
-    ) {
+    if (valor === null || valor === undefined || valor === '') {
         return 'Sin dato';
     }
-
     return String(valor);
 }
 
@@ -212,19 +519,9 @@ function fecha(valor) {
     if (!valor) return 'Sin dato';
 
     const cadena = String(valor);
+    const m = cadena.match(/^(\d{4})-(\d{2})-(\d{2})$/);
 
-    const coincidencia =
-        cadena.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-
-    if (coincidencia) {
-        return (
-            coincidencia[3] + '/' +
-            coincidencia[2] + '/' +
-            coincidencia[1]
-        );
-    }
-
-    return cadena;
+    return m ? `${m[3]}/${m[2]}/${m[1]}` : cadena;
 }
 
 function claseEstado(valor) {
@@ -239,7 +536,7 @@ function claseEstado(valor) {
 
 function insignia(valor) {
     return `
-        <span class="estatus ${claseEstado(valor)}">
+        <span class="estado ${claseEstado(valor)}">
             ${escapar(valor)}
         </span>
     `;
@@ -249,132 +546,118 @@ function mostrar(id, valor) {
     obtener(id).textContent = texto(valor);
 }
 
-function mostrarError(mensaje) {
-    obtener('mensaje').textContent = mensaje;
-    obtener('mensaje').classList.remove('oculto');
+function ocultar(id) {
+    obtener(id).classList.add('oculto');
 }
 
 function cargarFoto(nombreArchivo) {
-    const imagen = obtener('foto');
+    const foto = obtener('foto');
+    const aviso = obtener('sinFoto');
 
     if (!nombreArchivo) {
-        imagen.style.display = 'none';
+        foto.style.display = 'none';
+        aviso.style.display = 'block';
         return;
     }
 
-    imagen.onerror = function() {
-        imagen.style.display = 'none';
+    foto.onload = () => {
+        foto.style.display = 'block';
+        aviso.style.display = 'none';
     };
 
-    imagen.onload = function() {
-        imagen.style.display = 'inline-block';
+    foto.onerror = () => {
+        foto.style.display = 'none';
+        aviso.style.display = 'block';
     };
 
-    imagen.src = './' + encodeURIComponent(nombreArchivo);
+    foto.src = './' + encodeURIComponent(nombreArchivo);
 }
 
-// ESTÁNDARES DE SEGURIDAD
-
-function mostrarEstandares(registros) {
-
-    if (!Array.isArray(registros) || registros.length === 0) {
-        obtener('seccionEstandares').style.display = 'none';
-        return;
-    }
-
-    obtener('estandares').innerHTML = registros.map(e => `
-        <div class="item">
-
-            ✅ <b>${escapar(e.nombre)}</b>
-
-            <br><br>
-
-            <b>Vigencia:</b><br>
-            ${escapar(fecha(e.vigencia))}
-
-            <br><br>
-
-            <b>Estatus:</b><br>
-            ${insignia(e.estatus)}
-
-        </div>
-    `).join('');
-}
-
-// MONTACARGAS
+/* MONTACARGAS */
 
 function mostrarMontacargas(m) {
-
     if (!m || m.autorizado !== true) {
-        obtener('seccionMontacargas').style.display = 'none';
+        ocultar('panelMontacargas');
         return;
     }
 
     obtener('montacargas').innerHTML = `
         <div class="item">
 
-            ✅ <b>${escapar(m.curso2 || 'Capacitación de montacargas')}</b>
+            <div class="item-titulo">
+                ${escapar(m.curso2 || 'Capacitación de montacargas')}
+            </div>
 
-            <br><br>
-
-            <b>Fecha:</b><br>
-            ${escapar(fecha(m.fecha))}
-
-            <br><br>
-
-            <b>Vigencia:</b><br>
-            ${escapar(fecha(m.vigencia))}
-
-            <br><br>
-
-            <b>Estatus:</b><br>
-            ${insignia(m.estatus)}
+            <div class="detalle">
+                <b>Fecha:</b> ${escapar(fecha(m.fecha))}
+                <br>
+                <b>Vigencia:</b> ${escapar(fecha(m.vigencia))}
+                <br>
+                <b>Estatus:</b> ${insignia(m.estatus)}
+            </div>
 
         </div>
     `;
 }
 
-// EQUIPO MÓVIL
+/* ESTÁNDARES DE SEGURIDAD */
 
-function mostrarEquipos(registros) {
-
+function mostrarEstandares(registros) {
     if (!Array.isArray(registros) || registros.length === 0) {
-        obtener('seccionEquipos').style.display = 'none';
+        ocultar('panelEstandares');
         return;
     }
 
-    obtener('equipos').innerHTML = registros.map(eq => `
+    obtener('estandares').innerHTML = registros.map(e => `
         <div class="item">
 
-            🚜 <b>${escapar(eq.equipo)}</b>
+            <div class="item-titulo">
+                ✅ ${escapar(e.nombre)}
+            </div>
 
-            <br><br>
-
-            <b>Fecha de finalización:</b><br>
-            ${escapar(fecha(eq.fecha_finalizacion))}
-
-            <br><br>
-
-            <b>Vigencia:</b><br>
-            ${escapar(fecha(eq.vigencia))}
-
-            <br><br>
-
-            <b>Estatus:</b><br>
-            ${insignia(eq.estatus)}
+            <div class="detalle">
+                <b>Vigencia:</b> ${escapar(fecha(e.vigencia))}
+                <br>
+                <b>Estatus:</b> ${insignia(e.estatus)}
+            </div>
 
         </div>
     `).join('');
 }
 
-// CARGAR TRABAJADOR DESDE EL JSON ÚNICO
+/* EQUIPO MÓVIL */
 
-async function cargarTrabajador() {
+function mostrarEquipos(registros) {
+    if (!Array.isArray(registros) || registros.length === 0) {
+        ocultar('panelEquipos');
+        return;
+    }
 
+    obtener('equipos').innerHTML = registros.map(e => `
+        <div class="item">
+
+            <div class="item-titulo">
+                🚜 ${escapar(e.equipo)}
+            </div>
+
+            <div class="detalle">
+                <b>Fecha de finalización:</b>
+                ${escapar(fecha(e.fecha_finalizacion))}
+                <br>
+                <b>Vigencia:</b> ${escapar(fecha(e.vigencia))}
+                <br>
+                <b>Estatus:</b> ${insignia(e.estatus)}
+            </div>
+
+        </div>
+    `).join('');
+}
+
+/* CARGAR CREDENCIAL */
+
+async function cargarCredencial() {
     try {
-
-        const parametros =
-            new URLSearchParams(window.location.search);
+        const parametros = new URLSearchParams(window.location.search);
 
         const idBuscado =
             (parametros.get('id') || 'MO-00001').trim().toUpperCase();
@@ -393,69 +676,119 @@ async function cargarTrabajador() {
         const datos = await respuesta.json();
 
         if (!Array.isArray(datos)) {
-            throw new Error('El archivo JSON no contiene una lista válida');
+            throw new Error('El JSON no contiene una lista válida');
         }
 
-        const trabajador = datos.find(t =>
-            String(t.id || '').trim().toUpperCase() === idBuscado
+        const registro = datos.find(r =>
+            String(r.id || '').trim().toUpperCase() === idBuscado
         );
 
-        if (!trabajador) {
-            mostrarError(
-                'No se encontró el trabajador con ID: ' + idBuscado
-            );
+        if (!registro) {
+            obtener('mensaje').textContent =
+                'No se encontró el trabajador con ID: ' + idBuscado;
+
+            obtener('mensaje').classList.remove('oculto');
+
+            obtener('estadoPrincipal').textContent =
+                'REGISTRO NO ENCONTRADO';
+
             return;
         }
 
-        const informacion = trabajador.trabajador || {};
+        const t = registro.trabajador || {};
 
-        obtener('contenido').classList.remove('oculto');
+        obtener('contenidoTrabajador').classList.remove('oculto');
 
-        // DATOS GENERALES
+        mostrar('nombre', t.nombre);
+        mostrar('nomina', t.nomina);
+        mostrar('puesto', t.puesto);
+        mostrar('departamento', t.departamento);
+        mostrar('supervisor', t.supervisor);
+        mostrar('id', registro.id);
 
-        mostrar('nombre', informacion.nombre);
+        obtener('identificador').textContent = 'ID: ' + registro.id;
 
-        mostrar('id', trabajador.id);
+        cargarFoto(t.foto);
 
-        mostrar('nomina', informacion.nomina);
+        mostrarMontacargas(registro.montacargas);
+        mostrarEstandares(registro.estandares_seguridad);
+        mostrarEquipos(registro.equipo_movil);
 
-        mostrar('puesto', informacion.puesto);
+        const estatus = texto(t.estatus_general);
 
-        mostrar('departamento', informacion.departamento);
+        mostrar('estatusGeneral', estatus);
+        mostrar('vigenciaGeneral', fecha(t.vigencia_general));
 
-        mostrar('supervisor', informacion.supervisor);
+        const tieneMontacargas =
+            registro.montacargas?.autorizado === true;
 
-        cargarFoto(informacion.foto);
+        const tieneEquipos =
+            Array.isArray(registro.equipo_movil) &&
+            registro.equipo_movil.length > 0;
 
-        obtener('estatusGeneral').innerHTML =
-            insignia(informacion.estatus_general);
+        const tieneEstandares =
+            Array.isArray(registro.estandares_seguridad) &&
+            registro.estandares_seguridad.length > 0;
 
-        // CAPACITACIONES DEL MISMO TRABAJADOR
+        if (tieneMontacargas && !tieneEquipos) {
+            obtener('tipoCredencial').textContent = 'MONTACARGAS';
+            obtener('subtitulo').textContent =
+                'REGISTRO DE CAPACITACIÓN DE';
 
-        mostrarEstandares(
-            trabajador.estandares_seguridad
-        );
+        } else if (tieneEquipos && !tieneMontacargas) {
+            obtener('tipoCredencial').textContent = 'EQUIPO MÓVIL';
+            obtener('subtitulo').textContent =
+                'REGISTRO DE CAPACITACIÓN DE';
 
-        mostrarMontacargas(
-            trabajador.montacargas
-        );
+        } else if (
+            tieneEstandares &&
+            !tieneMontacargas &&
+            !tieneEquipos
+        ) {
+            obtener('tipoCredencial').textContent =
+                'ESTÁNDARES DE SEGURIDAD';
 
-        mostrarEquipos(
-            trabajador.equipo_movil
-        );
+            obtener('subtitulo').textContent =
+                'REGISTRO DE CAPACITACIONES';
+
+        } else {
+            obtener('tipoCredencial').textContent =
+                'CREDENCIAL DIGITAL';
+
+            obtener('subtitulo').textContent =
+                'INFORMACIÓN DEL TRABAJADOR';
+        }
+
+        const estado = estatus.trim().toUpperCase();
+        const pie = obtener('pie');
+
+        pie.classList.remove('alerta', 'pendiente');
+
+        if (estado === 'VENCIDO') {
+            pie.classList.add('alerta');
+            obtener('estadoPrincipal').textContent = 'VENCIDO';
+
+        } else if (estado === 'VIGENTE') {
+            obtener('estadoPrincipal').textContent = 'REGISTRO VIGENTE';
+
+        } else {
+            pie.classList.add('pendiente');
+            obtener('estadoPrincipal').textContent = 'VERIFICAR ESTATUS';
+        }
 
     } catch (error) {
+        console.error(error);
 
-        console.error('Error al cargar la credencial:', error);
+        obtener('mensaje').textContent =
+            'No fue posible cargar la credencial: ' + error.message;
 
-        mostrarError(
-            'No fue posible cargar la credencial: ' +
-            error.message
-        );
+        obtener('mensaje').classList.remove('oculto');
+
+        obtener('estadoPrincipal').textContent = 'ERROR DE CONSULTA';
     }
 }
 
-cargarTrabajador();
+cargarCredencial();
 
 </script>
 
