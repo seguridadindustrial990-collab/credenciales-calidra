@@ -7,99 +7,117 @@
 <title>Credencial Digital CALIDRA</title>
 
 <style>
-
-*{
-    box-sizing:border-box;
+* {
+    box-sizing: border-box;
 }
 
-body{
-    font-family:Arial,sans-serif;
-    background:#f5f5f5;
-    margin:0;
-    padding:20px;
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 20px;
 }
 
-.credencial{
-    max-width:800px;
-    margin:auto;
-    background:white;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 4px 20px rgba(0,0,0,.2);
+.credencial {
+    max-width: 800px;
+    margin: auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,.2);
 }
 
-.header{
-    background:#0B3041;
-    color:white;
-    text-align:center;
-    padding:20px;
+.header {
+    background: #0B3041;
+    color: white;
+    text-align: center;
+    padding: 20px;
 }
 
-.foto{
-    text-align:center;
-    padding:20px;
+.foto {
+    text-align: center;
+    padding: 20px;
 }
 
-.foto img{
-    width:150px;
-    height:150px;
-    object-fit:cover;
-    border-radius:50%;
-    border:5px solid #0B3041;
+.foto img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #0B3041;
 }
 
-.nombre{
-    text-align:center;
-    font-size:24px;
-    font-weight:bold;
+.nombre {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
 }
 
-.info{
-    padding:20px;
+.info {
+    padding: 20px;
 }
 
-.info p{
-    margin:8px 0;
+.info p {
+    margin: 8px 0;
 }
 
-.seccion{
-    margin:20px;
-    padding:15px;
-    border-radius:12px;
-    background:#f7f7f7;
+.seccion {
+    margin: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #f7f7f7;
 }
 
-.seccion h3{
-    color:#0B3041;
-    margin-top:0;
+.seccion h3 {
+    color: #0B3041;
+    margin-top: 0;
 }
 
-.item{
-    padding:8px;
-    border-bottom:1px solid #ddd;
+.item {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    line-height: 1.7;
 }
 
-.estatus{
-    display:inline-block;
-    padding:6px 12px;
-    border-radius:20px;
-    color:white;
-    font-weight:bold;
+.item:last-child {
+    border-bottom: none;
 }
 
-.vigente{
-    background:#28a745;
+.estatus {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
 }
 
-.vencido{
-    background:#dc3545;
+.vigente {
+    background: #28a745;
 }
 
-.porvencer{
-    background:#ffc107;
-    color:black;
+.vencido {
+    background: #dc3545;
 }
 
+.porvencer {
+    background: #ffc107;
+    color: black;
+}
+
+.neutro {
+    background: #607d8b;
+}
+
+.mensaje {
+    text-align: center;
+    padding: 20px;
+    color: #b71c1c;
+    font-weight: bold;
+}
+
+.oculto {
+    display: none;
+}
 </style>
 </head>
 
@@ -112,52 +130,49 @@ body{
         <p>Credencial Digital</p>
     </div>
 
-    <div class="foto">
-        <img id="foto" src="">
-    </div>
+    <div id="mensaje" class="mensaje oculto"></div>
 
-    <div class="nombre" id="nombre"></div>
+    <div id="contenido" class="oculto">
 
-    <div class="info">
+        <div class="foto">
+            <img id="foto" alt="Fotografía del trabajador">
+        </div>
 
-        <p><b>ID:</b> <span id="id"></span></p>
+        <div class="nombre" id="nombre"></div>
 
-        <p><b>Nómina:</b> <span id="nomina"></span></p>
+        <div class="info">
 
-        <p><b>Puesto:</b> <span id="puesto"></span></p>
+            <p><b>ID:</b> <span id="id"></span></p>
 
-        <p><b>Departamento:</b> <span id="departamento"></span></p>
+            <p><b>Nómina:</b> <span id="nomina"></span></p>
 
-        <p><b>Supervisor:</b> <span id="supervisor"></span></p>
+            <p><b>Puesto:</b> <span id="puesto"></span></p>
 
-        <p>
-            <b>Estatus:</b>
-            <span id="estatusGeneral"></span>
-        </p>
+            <p><b>Departamento:</b> <span id="departamento"></span></p>
 
-    </div>
+            <p><b>Supervisor:</b> <span id="supervisor"></span></p>
 
-    <div class="seccion">
+            <p>
+                <b>Estatus:</b>
+                <span id="estatusGeneral"></span>
+            </p>
 
-        <h3>Estándares de Seguridad</h3>
+        </div>
 
-        <div id="estandares"></div>
+        <div class="seccion" id="seccionEstandares">
+            <h3>Estándares de Seguridad</h3>
+            <div id="estandares"></div>
+        </div>
 
-    </div>
+        <div class="seccion" id="seccionMontacargas">
+            <h3>Montacargas</h3>
+            <div id="montacargas"></div>
+        </div>
 
-    <div class="seccion">
-
-        <h3>Montacargas</h3>
-
-        <div id="montacargas"></div>
-
-    </div>
-
-    <div class="seccion">
-
-        <h3>Equipo Móvil</h3>
-
-        <div id="equipos"></div>
+        <div class="seccion" id="seccionEquipos">
+            <h3>Equipo Móvil</h3>
+            <div id="equipos"></div>
+        </div>
 
     </div>
 
@@ -165,173 +180,279 @@ body{
 
 <script>
 
-async function cargarTrabajador(){
+// NOMBRE EXACTO DEL ARCHIVO SUBIDO A GITHUB
+const ARCHIVO_JSON = 'Descargar BASE_MAESTRA_REINA_1.json';
 
-   const respuesta = await fetch('trabajadores.json');
-const respuestaEstandares = await fetch('estandares.json');
-const respuestaMontacargas = await fetch('montacargas.json');
-const respuestaEquipo = await fetch('equipomovil.json');
-
-const datos = await respuesta.json();
-const datosEstandares = await respuestaEstandares.json();
-const datosMontacargas = await respuestaMontacargas.json();
-const datosEquipo = await respuestaEquipo.json();
-    const params = new URLSearchParams(window.location.search);
-const idBuscado = params.get('id') || 'MO-00001';
-
-const trabajador = datos.find(
-    t => t.id === idBuscado
-);
-const nombreTrabajador = trabajador.trabajador.nombre;
-
-const estandaresTrabajador =
-    datosEstandares.filter(
-        e => e.nombre_completo === nombreTrabajador
-    );
-
-const montacargasTrabajador =
-    datosMontacargas.filter(
-        m => m.nombre_completo === nombreTrabajador
-    );
-
-const equiposTrabajador =
-    datosEquipo.filter(
-        e => e.nombre_completo === nombreTrabajador
-    );
-
-    document.getElementById('foto').src =
-    './' + trabajador.trabajador.foto;
-
-    document.getElementById('nombre').innerText =
-        trabajador.trabajador.nombre;
-
-    document.getElementById('id').innerText =
-        trabajador.id;
-
-    document.getElementById('nomina').innerText =
-        trabajador.trabajador.nomina;
-
-    document.getElementById('puesto').innerText =
-        trabajador.trabajador.puesto;
-
-    document.getElementById('departamento').innerText =
-        trabajador.trabajador.departamento;
-
-    document.getElementById('supervisor').innerText =
-        trabajador.trabajador.supervisor;
-
-    document.getElementById('estatusGeneral').innerHTML =
-        '<span class="estatus vigente">' +
-        trabajador.trabajador.estatus_general +
-        '</span>';
-
-  let htmlEstandares='';
-
-estandaresTrabajador.forEach(e=>{
-
-    htmlEstandares +=
-    `
-    <div class="item">
-
-        ✅ <b>${e.estandar}</b>
-
-        <br><br>
-
-        <b>Vigencia:</b><br>
-        ${e.vigencia}
-
-        <br><br>
-
-        <b>Estatus:</b><br>
-        ${e.estatus}
-
-    </div>
-    `;
-
-});
-if(htmlEstandares==''){
-    document.getElementById('estandares').parentElement.style.display='none';
+function obtener(id) {
+    return document.getElementById(id);
 }
 
-document.getElementById('estandares').innerHTML =
-htmlEstandares;
+function texto(valor) {
+    if (
+        valor === null ||
+        valor === undefined ||
+        valor === ''
+    ) {
+        return 'Sin dato';
+    }
 
-    let htmlMontacargas='';
-
-montacargasTrabajador.forEach(m=>{
-
-    htmlMontacargas +=
-    `
-    <div class="item">
-
-    ✅ <b>${m.curso2}</b>
-
-    <br><br>
-
-    <b>Lentes:</b><br>
-    ${m.lentes}
-
-    <br><br>
-
-    <b>Fecha:</b><br>
-    ${m.fecha}
-
-    <br><br>
-
-    <b>Vigencia:</b><br>
-    ${m.vigencia}
-
-    <br><br>
-
-    <b>Estatus:</b><br>
-    ${m.estatus}
-
-    </div>
-    `;
-
-});
-if(htmlMontacargas==''){
-    document.getElementById('montacargas').parentElement.style.display='none';
+    return String(valor);
 }
-document.getElementById('montacargas').innerHTML =
-htmlMontacargas;
-    let htmlEquipos='';
 
-equiposTrabajador.forEach(EQ=>{
-
-    htmlEquipos +=
-
-    `
-    <div class="item">
-
-        🚜 <b>${EQ.equipo}</b>
-
-        <br><br>
-
-        <b>Fecha Finalización:</b><br>
-        ${EQ.fecha_finalizacion}
-
-        <br><br>
-
-        <b>Vigencia:</b><br>
-        ${EQ.vigencia}
-
-        <br><br>
-
-        <b>Estatus:</b><br>
-        ${EQ.estatus}
-
-    </div>
-    `;
-
-});
-if(htmlEquipos==''){
-    document.getElementById('equipos').parentElement.style.display='none';
+function escapar(valor) {
+    return texto(valor)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
 }
-document.getElementById('equipos').innerHTML =
-htmlEquipos;
 
+function fecha(valor) {
+    if (!valor) return 'Sin dato';
 
+    const cadena = String(valor);
+
+    const coincidencia =
+        cadena.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+
+    if (coincidencia) {
+        return (
+            coincidencia[3] + '/' +
+            coincidencia[2] + '/' +
+            coincidencia[1]
+        );
+    }
+
+    return cadena;
+}
+
+function claseEstado(valor) {
+    const estado = texto(valor).trim().toUpperCase();
+
+    if (estado === 'VIGENTE') return 'vigente';
+    if (estado === 'VENCIDO') return 'vencido';
+    if (estado === 'POR VENCER') return 'porvencer';
+
+    return 'neutro';
+}
+
+function insignia(valor) {
+    return `
+        <span class="estatus ${claseEstado(valor)}">
+            ${escapar(valor)}
+        </span>
+    `;
+}
+
+function mostrar(id, valor) {
+    obtener(id).textContent = texto(valor);
+}
+
+function mostrarError(mensaje) {
+    obtener('mensaje').textContent = mensaje;
+    obtener('mensaje').classList.remove('oculto');
+}
+
+function cargarFoto(nombreArchivo) {
+    const imagen = obtener('foto');
+
+    if (!nombreArchivo) {
+        imagen.style.display = 'none';
+        return;
+    }
+
+    imagen.onerror = function() {
+        imagen.style.display = 'none';
+    };
+
+    imagen.onload = function() {
+        imagen.style.display = 'inline-block';
+    };
+
+    imagen.src = './' + encodeURIComponent(nombreArchivo);
+}
+
+// ESTÁNDARES DE SEGURIDAD
+
+function mostrarEstandares(registros) {
+
+    if (!Array.isArray(registros) || registros.length === 0) {
+        obtener('seccionEstandares').style.display = 'none';
+        return;
+    }
+
+    obtener('estandares').innerHTML = registros.map(e => `
+        <div class="item">
+
+            ✅ <b>${escapar(e.nombre)}</b>
+
+            <br><br>
+
+            <b>Vigencia:</b><br>
+            ${escapar(fecha(e.vigencia))}
+
+            <br><br>
+
+            <b>Estatus:</b><br>
+            ${insignia(e.estatus)}
+
+        </div>
+    `).join('');
+}
+
+// MONTACARGAS
+
+function mostrarMontacargas(m) {
+
+    if (!m || m.autorizado !== true) {
+        obtener('seccionMontacargas').style.display = 'none';
+        return;
+    }
+
+    obtener('montacargas').innerHTML = `
+        <div class="item">
+
+            ✅ <b>${escapar(m.curso2 || 'Capacitación de montacargas')}</b>
+
+            <br><br>
+
+            <b>Fecha:</b><br>
+            ${escapar(fecha(m.fecha))}
+
+            <br><br>
+
+            <b>Vigencia:</b><br>
+            ${escapar(fecha(m.vigencia))}
+
+            <br><br>
+
+            <b>Estatus:</b><br>
+            ${insignia(m.estatus)}
+
+        </div>
+    `;
+}
+
+// EQUIPO MÓVIL
+
+function mostrarEquipos(registros) {
+
+    if (!Array.isArray(registros) || registros.length === 0) {
+        obtener('seccionEquipos').style.display = 'none';
+        return;
+    }
+
+    obtener('equipos').innerHTML = registros.map(eq => `
+        <div class="item">
+
+            🚜 <b>${escapar(eq.equipo)}</b>
+
+            <br><br>
+
+            <b>Fecha de finalización:</b><br>
+            ${escapar(fecha(eq.fecha_finalizacion))}
+
+            <br><br>
+
+            <b>Vigencia:</b><br>
+            ${escapar(fecha(eq.vigencia))}
+
+            <br><br>
+
+            <b>Estatus:</b><br>
+            ${insignia(eq.estatus)}
+
+        </div>
+    `).join('');
+}
+
+// CARGAR TRABAJADOR DESDE EL JSON ÚNICO
+
+async function cargarTrabajador() {
+
+    try {
+
+        const parametros =
+            new URLSearchParams(window.location.search);
+
+        const idBuscado =
+            (parametros.get('id') || 'MO-00001').trim().toUpperCase();
+
+        const respuesta = await fetch(
+            encodeURIComponent(ARCHIVO_JSON) + '?v=' + Date.now()
+        );
+
+        if (!respuesta.ok) {
+            throw new Error(
+                'No se encontró el archivo JSON. Código: ' +
+                respuesta.status
+            );
+        }
+
+        const datos = await respuesta.json();
+
+        if (!Array.isArray(datos)) {
+            throw new Error('El archivo JSON no contiene una lista válida');
+        }
+
+        const trabajador = datos.find(t =>
+            String(t.id || '').trim().toUpperCase() === idBuscado
+        );
+
+        if (!trabajador) {
+            mostrarError(
+                'No se encontró el trabajador con ID: ' + idBuscado
+            );
+            return;
+        }
+
+        const informacion = trabajador.trabajador || {};
+
+        obtener('contenido').classList.remove('oculto');
+
+        // DATOS GENERALES
+
+        mostrar('nombre', informacion.nombre);
+
+        mostrar('id', trabajador.id);
+
+        mostrar('nomina', informacion.nomina);
+
+        mostrar('puesto', informacion.puesto);
+
+        mostrar('departamento', informacion.departamento);
+
+        mostrar('supervisor', informacion.supervisor);
+
+        cargarFoto(informacion.foto);
+
+        obtener('estatusGeneral').innerHTML =
+            insignia(informacion.estatus_general);
+
+        // CAPACITACIONES DEL MISMO TRABAJADOR
+
+        mostrarEstandares(
+            trabajador.estandares_seguridad
+        );
+
+        mostrarMontacargas(
+            trabajador.montacargas
+        );
+
+        mostrarEquipos(
+            trabajador.equipo_movil
+        );
+
+    } catch (error) {
+
+        console.error('Error al cargar la credencial:', error);
+
+        mostrarError(
+            'No fue posible cargar la credencial: ' +
+            error.message
+        );
+    }
 }
 
 cargarTrabajador();
